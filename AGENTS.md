@@ -21,7 +21,7 @@ Rust client bindings for Errepi Net microservices (gRPC, tonic). No server code.
 
 - **Always use the caveman skill** (`.agents/skills/caveman`) for responses — repo-local skill; adjust with `/caveman lite|full|ultra`, stop with "stop caveman". Keep code, errors, symbols exact.
 - Serde derives on domain models (`Serialize`/`Deserialize`) mirror the pydantic serialization surface of `errepi-py`.
-- Timestamps: prost `Timestamp` ↔ `chrono::DateTime<Utc>` via `TryFrom` (UTC).
+- Timestamps: prost `Timestamp` ↔ `jiff::Timestamp` via conversion helpers (UTC).
 - `CronConfigurator::new(config)` and `GenericRegsClient::new(config)` take a client configuration (defaults `localhost:50051`). No env vars read by the library.
 - Client configurations: `host`, `port` (u16), `max_retries` (u32), `retry_delay_secs` (u64), `Default` impl.
 - Comments in English; commit messages in Italian (per errepinet convention).

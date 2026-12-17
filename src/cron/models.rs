@@ -13,7 +13,7 @@
 
 use std::collections::HashMap;
 
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 
 /// Job configuration, including max retries and retry delay.
@@ -24,7 +24,7 @@ pub struct CronConfiguration {
     /// Delay in seconds between retries.
     pub job_retry_delay_secs: u32,
     /// Datetime when the configuration was set (absent on set payloads).
-    pub set_at: Option<DateTime<Utc>>,
+    pub set_at: Option<Timestamp>,
 }
 
 /// Type of HTTP job body (Json or Text).
@@ -39,7 +39,7 @@ pub enum JobBodyType {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct JobExecutionResult {
     /// Datetime of the execution.
-    pub date_time: DateTime<Utc>,
+    pub date_time: Timestamp,
     /// Execution detail message.
     pub detail: String,
     /// Whether the execution was successful.
@@ -89,7 +89,7 @@ pub enum JobStatus {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Ref {
     /// Datetime when the value was set.
-    pub setted_at: DateTime<Utc>,
+    pub setted_at: Timestamp,
     /// The referenced value.
     pub value: String,
 }
@@ -143,13 +143,13 @@ pub struct Job {
     /// Optional job execution frequency.
     pub frequency: Option<JobFrequency>,
     /// Datetime when the job was created.
-    pub created: DateTime<Utc>,
+    pub created: Timestamp,
     /// Datetime of the last update.
-    pub updated: Option<DateTime<Utc>>,
+    pub updated: Option<Timestamp>,
     /// Datetime of the last execution.
-    pub last_execution_dt: Option<DateTime<Utc>>,
+    pub last_execution_dt: Option<Timestamp>,
     /// Datetime of the next scheduled execution.
-    pub next_execution_dt: DateTime<Utc>,
+    pub next_execution_dt: Timestamp,
     /// Whether the job is enabled.
     pub enabled: bool,
     /// Type of the job.
@@ -174,7 +174,7 @@ pub struct JobCreateUpdate {
     /// Type of the job.
     pub job_type: JobType,
     /// Datetime in UTC of the next scheduled execution.
-    pub next_execution_dt: DateTime<Utc>,
+    pub next_execution_dt: Timestamp,
     /// Optional configuration ID to use.
     pub use_configuration: Option<String>,
 }

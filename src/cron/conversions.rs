@@ -12,9 +12,7 @@
 //!
 //! Conversions between domain models and prost-generated messages.
 
-use std::time::SystemTime;
-
-use chrono::{DateTime, Utc};
+use jiff::Timestamp as JiffTimestamp;
 use prost_types::Timestamp;
 
 use crate::error::ConversionError;
@@ -402,13 +400,19 @@ impl TryFrom<&pb::CronJobExecutionResult> for JobExecutionResult {
 }
 
 /// Convert a protobuf timestamp to a UTC datetime.
-pub(crate) fn to_datetime(ts: &Timestamp) -> Result<DateTime<Utc>, ConversionError> {
-    Ok(SystemTime::try_from(*ts)?.into())
+pub(crate) fn to_datetime(ts: &Timestamp) -> Result<JiffTimestamp, ConversionError> {
+    let mut ts = *ts;
+    ts.normalize();
+    JiffTimestamp::new(ts.seconds, ts.nanos)
+        .map_err(|err| ConversionError::Timestamp(err.to_string()))
 }
 
 /// Convert a UTC datetime to a protobuf timestamp.
-pub(crate) fn to_timestamp(dt: &DateTime<Utc>) -> Timestamp {
-    Timestamp::from(SystemTime::from(*dt))
+pub(crate) fn to_timestamp(dt: &JiffTimestamp) -> Timestamp {
+    Timestamp {
+        seconds: dt.as_second(),
+        nanos: dt.subsec_nanosecond(),
+    }
 }
 
 #[cfg(test)]
@@ -419,8 +423,6 @@ mod tests {
     use crate::pb::errepi_cron::{
         self, cron_job_frequency::Frequency, cron_job_type::JobType as PbJobType,
     };
-    use chrono::TimeZone;
-
     fn ts(seconds: i64) -> Timestamp {
         Timestamp {
             seconds,
@@ -428,8 +430,18 @@ mod tests {
         }
     }
 
-    fn dt(seconds: i64) -> DateTime<Utc> {
-        Utc.timestamp_opt(seconds, 0).unwrap()
+    fn dt(seconds: i64) -> JiffTimestamp {
+        JiffTimestamp::new(seconds, 0).unwrap()
+    }
+
+    #[test]
+    fn timestamp_nanos_roundtrip() {
+        let ts = Timestamp {
+            seconds: 1_700_000_000,
+            nanos: 123_456_789,
+        };
+        let dt = to_datetime(&ts).unwrap();
+        assert_eq!(to_timestamp(&dt), ts);
     }
 
     #[test]

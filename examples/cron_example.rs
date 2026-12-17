@@ -15,7 +15,7 @@
 use std::collections::HashMap;
 use std::time::Duration;
 
-use chrono::{Duration as ChronoDuration, Utc};
+use jiff::{SignedDuration, Timestamp};
 use errepi_rs::conf::CronClientConfiguration;
 use errepi_rs::cron::{
     http_job_type, CronConfigurator, CronConfiguration, HTTPJob, JobBodyType, JobCreateUpdate,
@@ -72,7 +72,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         enabled: true,
         frequency: None,
         job_type: job_type.clone(),
-        next_execution_dt: Utc::now() + ChronoDuration::hours(1),
+        next_execution_dt: Timestamp::now() + SignedDuration::from_hours(1),
         use_configuration: None,
     };
     let job = cron.create_job(tenant_id, namespace, &job_create).await?;
@@ -89,7 +89,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         enabled: true,
         frequency: Some(JobFrequency::Minute(5)),
         job_type: job_type.clone(),
-        next_execution_dt: Utc::now() + ChronoDuration::hours(2),
+        next_execution_dt: Timestamp::now() + SignedDuration::from_hours(2),
         use_configuration: None,
     };
     let updated_job = cron.update_job(tenant_id, namespace, job_id, &job_update).await?;

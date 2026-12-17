@@ -10,7 +10,7 @@ build = "build.rs"
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
-chrono = { version = "0.4", features = ["serde"] }
+jiff = { version = "1", default-features = false, features = ["std", "serde"] }
 tonic = "0.14.6"
 tonic-prost = "0.14"
 prost = "0.14.4"
