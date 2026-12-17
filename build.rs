@@ -51,22 +51,21 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 fn compile_protos(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     // Both protos declare `package protos` and each defines an `AppInfo`
-    // message, so they cannot share a prost package. Stage copies in OUT_DIR
-    // with distinct packages and compile each separately.
-    let cron_staged = stage_proto("protos/cron_bridge.proto", "errepi_cron", out_dir)?;
-    let regs_staged = stage_proto("protos/generic_regs.proto", "errepi_regs", out_dir)?;
-
-    tonic_prost_build::compile_protos(&cron_staged)?;
-    tonic_prost_build::compile_protos(&regs_staged)?;
+    // message. Compile each proto separately to preserve the shared wire
+    // package (`protos.CronBridgeService`, `protos.GenericRegsService`) while
+    // placing the generated Rust code in distinct output modules.
+    for (proto, module) in [
+        ("protos/cron_bridge.proto", "errepi_cron.rs"),
+        ("protos/generic_regs.proto", "errepi_regs.rs"),
+    ] {
+        let module_out = out_dir.join(module.trim_end_matches(".rs"));
+        std::fs::create_dir_all(&module_out)?;
+        tonic_prost_build::configure()
+            .out_dir(&module_out)
+            .compile_protos(&[proto], &["protos"])?;
+        std::fs::copy(module_out.join("protos.rs"), out_dir.join(module))?;
+    }
     Ok(())
-}
-
-fn stage_proto(source: &str, package: &str, out_dir: &Path) -> Result<PathBuf, Box<dyn std::error::Error>> {
-    let content = std::fs::read_to_string(source)?;
-    let staged = content.replacen("package protos;", &format!("package {package};"), 1);
-    let dest = out_dir.join(Path::new(source).file_name().unwrap());
-    std::fs::write(&dest, staged)?;
-    Ok(dest)
 }
 
 fn sync_generated(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {

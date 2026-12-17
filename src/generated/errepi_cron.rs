@@ -482,11 +482,11 @@ pub mod cron_bridge_service_client {
                 })?;
             let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static(
-                "/errepi_cron.CronBridgeService/GetAppInfo",
+                "/protos.CronBridgeService/GetAppInfo",
             );
             let mut req = request.into_request();
             req.extensions_mut()
-                .insert(GrpcMethod::new("errepi_cron.CronBridgeService", "GetAppInfo"));
+                .insert(GrpcMethod::new("protos.CronBridgeService", "GetAppInfo"));
             self.inner.unary(req, path, codec).await
         }
         pub async fn cron_configuration_get(
@@ -506,15 +506,12 @@ pub mod cron_bridge_service_client {
                 })?;
             let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static(
-                "/errepi_cron.CronBridgeService/CronConfigurationGet",
+                "/protos.CronBridgeService/CronConfigurationGet",
             );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(
-                    GrpcMethod::new(
-                        "errepi_cron.CronBridgeService",
-                        "CronConfigurationGet",
-                    ),
+                    GrpcMethod::new("protos.CronBridgeService", "CronConfigurationGet"),
                 );
             self.inner.unary(req, path, codec).await
         }
@@ -535,15 +532,12 @@ pub mod cron_bridge_service_client {
                 })?;
             let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static(
-                "/errepi_cron.CronBridgeService/CronConfigurationSet",
+                "/protos.CronBridgeService/CronConfigurationSet",
             );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(
-                    GrpcMethod::new(
-                        "errepi_cron.CronBridgeService",
-                        "CronConfigurationSet",
-                    ),
+                    GrpcMethod::new("protos.CronBridgeService", "CronConfigurationSet"),
                 );
             self.inner.unary(req, path, codec).await
         }
@@ -561,15 +555,12 @@ pub mod cron_bridge_service_client {
                 })?;
             let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static(
-                "/errepi_cron.CronBridgeService/CronConfigurationUnset",
+                "/protos.CronBridgeService/CronConfigurationUnset",
             );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(
-                    GrpcMethod::new(
-                        "errepi_cron.CronBridgeService",
-                        "CronConfigurationUnset",
-                    ),
+                    GrpcMethod::new("protos.CronBridgeService", "CronConfigurationUnset"),
                 );
             self.inner.unary(req, path, codec).await
         }
@@ -587,11 +578,11 @@ pub mod cron_bridge_service_client {
                 })?;
             let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static(
-                "/errepi_cron.CronBridgeService/CronRefGet",
+                "/protos.CronBridgeService/CronRefGet",
             );
             let mut req = request.into_request();
             req.extensions_mut()
-                .insert(GrpcMethod::new("errepi_cron.CronBridgeService", "CronRefGet"));
+                .insert(GrpcMethod::new("protos.CronBridgeService", "CronRefGet"));
             self.inner.unary(req, path, codec).await
         }
         pub async fn cron_ref_set(
@@ -608,11 +599,11 @@ pub mod cron_bridge_service_client {
                 })?;
             let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static(
-                "/errepi_cron.CronBridgeService/CronRefSet",
+                "/protos.CronBridgeService/CronRefSet",
             );
             let mut req = request.into_request();
             req.extensions_mut()
-                .insert(GrpcMethod::new("errepi_cron.CronBridgeService", "CronRefSet"));
+                .insert(GrpcMethod::new("protos.CronBridgeService", "CronRefSet"));
             self.inner.unary(req, path, codec).await
         }
         pub async fn cron_ref_unset(
@@ -629,13 +620,11 @@ pub mod cron_bridge_service_client {
                 })?;
             let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static(
-                "/errepi_cron.CronBridgeService/CronRefUnset",
+                "/protos.CronBridgeService/CronRefUnset",
             );
             let mut req = request.into_request();
             req.extensions_mut()
-                .insert(
-                    GrpcMethod::new("errepi_cron.CronBridgeService", "CronRefUnset"),
-                );
+                .insert(GrpcMethod::new("protos.CronBridgeService", "CronRefUnset"));
             self.inner.unary(req, path, codec).await
         }
         pub async fn cron_jobs_list(
@@ -655,13 +644,11 @@ pub mod cron_bridge_service_client {
                 })?;
             let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static(
-                "/errepi_cron.CronBridgeService/CronJobsList",
+                "/protos.CronBridgeService/CronJobsList",
             );
             let mut req = request.into_request();
             req.extensions_mut()
-                .insert(
-                    GrpcMethod::new("errepi_cron.CronBridgeService", "CronJobsList"),
-                );
+                .insert(GrpcMethod::new("protos.CronBridgeService", "CronJobsList"));
             self.inner.unary(req, path, codec).await
         }
         pub async fn cron_job_create(
@@ -678,13 +665,11 @@ pub mod cron_bridge_service_client {
                 })?;
             let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static(
-                "/errepi_cron.CronBridgeService/CronJobCreate",
+                "/protos.CronBridgeService/CronJobCreate",
             );
             let mut req = request.into_request();
             req.extensions_mut()
-                .insert(
-                    GrpcMethod::new("errepi_cron.CronBridgeService", "CronJobCreate"),
-                );
+                .insert(GrpcMethod::new("protos.CronBridgeService", "CronJobCreate"));
             self.inner.unary(req, path, codec).await
         }
         pub async fn cron_job_update(
@@ -701,13 +686,11 @@ pub mod cron_bridge_service_client {
                 })?;
             let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static(
-                "/errepi_cron.CronBridgeService/CronJobUpdate",
+                "/protos.CronBridgeService/CronJobUpdate",
             );
             let mut req = request.into_request();
             req.extensions_mut()
-                .insert(
-                    GrpcMethod::new("errepi_cron.CronBridgeService", "CronJobUpdate"),
-                );
+                .insert(GrpcMethod::new("protos.CronBridgeService", "CronJobUpdate"));
             self.inner.unary(req, path, codec).await
         }
         pub async fn cron_job_delete(
@@ -724,13 +707,11 @@ pub mod cron_bridge_service_client {
                 })?;
             let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static(
-                "/errepi_cron.CronBridgeService/CronJobDelete",
+                "/protos.CronBridgeService/CronJobDelete",
             );
             let mut req = request.into_request();
             req.extensions_mut()
-                .insert(
-                    GrpcMethod::new("errepi_cron.CronBridgeService", "CronJobDelete"),
-                );
+                .insert(GrpcMethod::new("protos.CronBridgeService", "CronJobDelete"));
             self.inner.unary(req, path, codec).await
         }
         pub async fn cron_job_get(
@@ -747,11 +728,11 @@ pub mod cron_bridge_service_client {
                 })?;
             let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static(
-                "/errepi_cron.CronBridgeService/CronJobGet",
+                "/protos.CronBridgeService/CronJobGet",
             );
             let mut req = request.into_request();
             req.extensions_mut()
-                .insert(GrpcMethod::new("errepi_cron.CronBridgeService", "CronJobGet"));
+                .insert(GrpcMethod::new("protos.CronBridgeService", "CronJobGet"));
             self.inner.unary(req, path, codec).await
         }
         pub async fn cron_job_results(
@@ -771,13 +752,11 @@ pub mod cron_bridge_service_client {
                 })?;
             let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static(
-                "/errepi_cron.CronBridgeService/CronJobResults",
+                "/protos.CronBridgeService/CronJobResults",
             );
             let mut req = request.into_request();
             req.extensions_mut()
-                .insert(
-                    GrpcMethod::new("errepi_cron.CronBridgeService", "CronJobResults"),
-                );
+                .insert(GrpcMethod::new("protos.CronBridgeService", "CronJobResults"));
             self.inner.unary(req, path, codec).await
         }
     }
@@ -936,7 +915,7 @@ pub mod cron_bridge_service_server {
         }
         fn call(&mut self, req: http::Request<B>) -> Self::Future {
             match req.uri().path() {
-                "/errepi_cron.CronBridgeService/GetAppInfo" => {
+                "/protos.CronBridgeService/GetAppInfo" => {
                     #[allow(non_camel_case_types)]
                     struct GetAppInfoSvc<T: CronBridgeService>(pub Arc<T>);
                     impl<T: CronBridgeService> tonic::server::UnaryService<super::Empty>
@@ -980,7 +959,7 @@ pub mod cron_bridge_service_server {
                     };
                     Box::pin(fut)
                 }
-                "/errepi_cron.CronBridgeService/CronConfigurationGet" => {
+                "/protos.CronBridgeService/CronConfigurationGet" => {
                     #[allow(non_camel_case_types)]
                     struct CronConfigurationGetSvc<T: CronBridgeService>(pub Arc<T>);
                     impl<
@@ -1029,7 +1008,7 @@ pub mod cron_bridge_service_server {
                     };
                     Box::pin(fut)
                 }
-                "/errepi_cron.CronBridgeService/CronConfigurationSet" => {
+                "/protos.CronBridgeService/CronConfigurationSet" => {
                     #[allow(non_camel_case_types)]
                     struct CronConfigurationSetSvc<T: CronBridgeService>(pub Arc<T>);
                     impl<
@@ -1078,7 +1057,7 @@ pub mod cron_bridge_service_server {
                     };
                     Box::pin(fut)
                 }
-                "/errepi_cron.CronBridgeService/CronConfigurationUnset" => {
+                "/protos.CronBridgeService/CronConfigurationUnset" => {
                     #[allow(non_camel_case_types)]
                     struct CronConfigurationUnsetSvc<T: CronBridgeService>(pub Arc<T>);
                     impl<
@@ -1127,7 +1106,7 @@ pub mod cron_bridge_service_server {
                     };
                     Box::pin(fut)
                 }
-                "/errepi_cron.CronBridgeService/CronRefGet" => {
+                "/protos.CronBridgeService/CronRefGet" => {
                     #[allow(non_camel_case_types)]
                     struct CronRefGetSvc<T: CronBridgeService>(pub Arc<T>);
                     impl<
@@ -1173,7 +1152,7 @@ pub mod cron_bridge_service_server {
                     };
                     Box::pin(fut)
                 }
-                "/errepi_cron.CronBridgeService/CronRefSet" => {
+                "/protos.CronBridgeService/CronRefSet" => {
                     #[allow(non_camel_case_types)]
                     struct CronRefSetSvc<T: CronBridgeService>(pub Arc<T>);
                     impl<
@@ -1219,7 +1198,7 @@ pub mod cron_bridge_service_server {
                     };
                     Box::pin(fut)
                 }
-                "/errepi_cron.CronBridgeService/CronRefUnset" => {
+                "/protos.CronBridgeService/CronRefUnset" => {
                     #[allow(non_camel_case_types)]
                     struct CronRefUnsetSvc<T: CronBridgeService>(pub Arc<T>);
                     impl<
@@ -1265,7 +1244,7 @@ pub mod cron_bridge_service_server {
                     };
                     Box::pin(fut)
                 }
-                "/errepi_cron.CronBridgeService/CronJobsList" => {
+                "/protos.CronBridgeService/CronJobsList" => {
                     #[allow(non_camel_case_types)]
                     struct CronJobsListSvc<T: CronBridgeService>(pub Arc<T>);
                     impl<
@@ -1311,7 +1290,7 @@ pub mod cron_bridge_service_server {
                     };
                     Box::pin(fut)
                 }
-                "/errepi_cron.CronBridgeService/CronJobCreate" => {
+                "/protos.CronBridgeService/CronJobCreate" => {
                     #[allow(non_camel_case_types)]
                     struct CronJobCreateSvc<T: CronBridgeService>(pub Arc<T>);
                     impl<
@@ -1357,7 +1336,7 @@ pub mod cron_bridge_service_server {
                     };
                     Box::pin(fut)
                 }
-                "/errepi_cron.CronBridgeService/CronJobUpdate" => {
+                "/protos.CronBridgeService/CronJobUpdate" => {
                     #[allow(non_camel_case_types)]
                     struct CronJobUpdateSvc<T: CronBridgeService>(pub Arc<T>);
                     impl<
@@ -1403,7 +1382,7 @@ pub mod cron_bridge_service_server {
                     };
                     Box::pin(fut)
                 }
-                "/errepi_cron.CronBridgeService/CronJobDelete" => {
+                "/protos.CronBridgeService/CronJobDelete" => {
                     #[allow(non_camel_case_types)]
                     struct CronJobDeleteSvc<T: CronBridgeService>(pub Arc<T>);
                     impl<
@@ -1449,7 +1428,7 @@ pub mod cron_bridge_service_server {
                     };
                     Box::pin(fut)
                 }
-                "/errepi_cron.CronBridgeService/CronJobGet" => {
+                "/protos.CronBridgeService/CronJobGet" => {
                     #[allow(non_camel_case_types)]
                     struct CronJobGetSvc<T: CronBridgeService>(pub Arc<T>);
                     impl<
@@ -1495,7 +1474,7 @@ pub mod cron_bridge_service_server {
                     };
                     Box::pin(fut)
                 }
-                "/errepi_cron.CronBridgeService/CronJobResults" => {
+                "/protos.CronBridgeService/CronJobResults" => {
                     #[allow(non_camel_case_types)]
                     struct CronJobResultsSvc<T: CronBridgeService>(pub Arc<T>);
                     impl<
@@ -1576,7 +1555,7 @@ pub mod cron_bridge_service_server {
         }
     }
     /// Generated gRPC service name
-    pub const SERVICE_NAME: &str = "errepi_cron.CronBridgeService";
+    pub const SERVICE_NAME: &str = "protos.CronBridgeService";
     impl<T> tonic::server::NamedService for CronBridgeServiceServer<T> {
         const NAME: &'static str = SERVICE_NAME;
     }

@@ -282,11 +282,11 @@ pub mod generic_regs_service_client {
                 })?;
             let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static(
-                "/errepi_regs.GenericRegsService/GetAppInfo",
+                "/protos.GenericRegsService/GetAppInfo",
             );
             let mut req = request.into_request();
             req.extensions_mut()
-                .insert(GrpcMethod::new("errepi_regs.GenericRegsService", "GetAppInfo"));
+                .insert(GrpcMethod::new("protos.GenericRegsService", "GetAppInfo"));
             self.inner.unary(req, path, codec).await
         }
         pub async fn states_list(
@@ -306,11 +306,11 @@ pub mod generic_regs_service_client {
                 })?;
             let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static(
-                "/errepi_regs.GenericRegsService/StatesList",
+                "/protos.GenericRegsService/StatesList",
             );
             let mut req = request.into_request();
             req.extensions_mut()
-                .insert(GrpcMethod::new("errepi_regs.GenericRegsService", "StatesList"));
+                .insert(GrpcMethod::new("protos.GenericRegsService", "StatesList"));
             self.inner.unary(req, path, codec).await
         }
         pub async fn cities_list(
@@ -330,11 +330,11 @@ pub mod generic_regs_service_client {
                 })?;
             let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static(
-                "/errepi_regs.GenericRegsService/CitiesList",
+                "/protos.GenericRegsService/CitiesList",
             );
             let mut req = request.into_request();
             req.extensions_mut()
-                .insert(GrpcMethod::new("errepi_regs.GenericRegsService", "CitiesList"));
+                .insert(GrpcMethod::new("protos.GenericRegsService", "CitiesList"));
             self.inner.unary(req, path, codec).await
         }
         pub async fn caps_list(
@@ -354,11 +354,11 @@ pub mod generic_regs_service_client {
                 })?;
             let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static(
-                "/errepi_regs.GenericRegsService/CapsList",
+                "/protos.GenericRegsService/CapsList",
             );
             let mut req = request.into_request();
             req.extensions_mut()
-                .insert(GrpcMethod::new("errepi_regs.GenericRegsService", "CapsList"));
+                .insert(GrpcMethod::new("protos.GenericRegsService", "CapsList"));
             self.inner.unary(req, path, codec).await
         }
         pub async fn provinces_list(
@@ -378,13 +378,11 @@ pub mod generic_regs_service_client {
                 })?;
             let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static(
-                "/errepi_regs.GenericRegsService/ProvincesList",
+                "/protos.GenericRegsService/ProvincesList",
             );
             let mut req = request.into_request();
             req.extensions_mut()
-                .insert(
-                    GrpcMethod::new("errepi_regs.GenericRegsService", "ProvincesList"),
-                );
+                .insert(GrpcMethod::new("protos.GenericRegsService", "ProvincesList"));
             self.inner.unary(req, path, codec).await
         }
         pub async fn regions_list(
@@ -404,13 +402,11 @@ pub mod generic_regs_service_client {
                 })?;
             let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static(
-                "/errepi_regs.GenericRegsService/RegionsList",
+                "/protos.GenericRegsService/RegionsList",
             );
             let mut req = request.into_request();
             req.extensions_mut()
-                .insert(
-                    GrpcMethod::new("errepi_regs.GenericRegsService", "RegionsList"),
-                );
+                .insert(GrpcMethod::new("protos.GenericRegsService", "RegionsList"));
             self.inner.unary(req, path, codec).await
         }
     }
@@ -544,7 +540,7 @@ pub mod generic_regs_service_server {
         }
         fn call(&mut self, req: http::Request<B>) -> Self::Future {
             match req.uri().path() {
-                "/errepi_regs.GenericRegsService/GetAppInfo" => {
+                "/protos.GenericRegsService/GetAppInfo" => {
                     #[allow(non_camel_case_types)]
                     struct GetAppInfoSvc<T: GenericRegsService>(pub Arc<T>);
                     impl<T: GenericRegsService> tonic::server::UnaryService<()>
@@ -585,7 +581,7 @@ pub mod generic_regs_service_server {
                     };
                     Box::pin(fut)
                 }
-                "/errepi_regs.GenericRegsService/StatesList" => {
+                "/protos.GenericRegsService/StatesList" => {
                     #[allow(non_camel_case_types)]
                     struct StatesListSvc<T: GenericRegsService>(pub Arc<T>);
                     impl<
@@ -631,7 +627,7 @@ pub mod generic_regs_service_server {
                     };
                     Box::pin(fut)
                 }
-                "/errepi_regs.GenericRegsService/CitiesList" => {
+                "/protos.GenericRegsService/CitiesList" => {
                     #[allow(non_camel_case_types)]
                     struct CitiesListSvc<T: GenericRegsService>(pub Arc<T>);
                     impl<
@@ -677,7 +673,7 @@ pub mod generic_regs_service_server {
                     };
                     Box::pin(fut)
                 }
-                "/errepi_regs.GenericRegsService/CapsList" => {
+                "/protos.GenericRegsService/CapsList" => {
                     #[allow(non_camel_case_types)]
                     struct CapsListSvc<T: GenericRegsService>(pub Arc<T>);
                     impl<
@@ -722,7 +718,7 @@ pub mod generic_regs_service_server {
                     };
                     Box::pin(fut)
                 }
-                "/errepi_regs.GenericRegsService/ProvincesList" => {
+                "/protos.GenericRegsService/ProvincesList" => {
                     #[allow(non_camel_case_types)]
                     struct ProvincesListSvc<T: GenericRegsService>(pub Arc<T>);
                     impl<
@@ -768,7 +764,7 @@ pub mod generic_regs_service_server {
                     };
                     Box::pin(fut)
                 }
-                "/errepi_regs.GenericRegsService/RegionsList" => {
+                "/protos.GenericRegsService/RegionsList" => {
                     #[allow(non_camel_case_types)]
                     struct RegionsListSvc<T: GenericRegsService>(pub Arc<T>);
                     impl<
@@ -849,7 +845,7 @@ pub mod generic_regs_service_server {
         }
     }
     /// Generated gRPC service name
-    pub const SERVICE_NAME: &str = "errepi_regs.GenericRegsService";
+    pub const SERVICE_NAME: &str = "protos.GenericRegsService";
     impl<T> tonic::server::NamedService for GenericRegsServiceServer<T> {
         const NAME: &'static str = SERVICE_NAME;
     }
